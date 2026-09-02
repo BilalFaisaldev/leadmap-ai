@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadMap AI - CodeCreatives Client Hunter (US & UK)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        darkbg: '#0B0F19',
+                        darkcard: '#111827',
+                        darkborder: '#1F2937'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/static/style.css?v=5.0">
+</head>
+<body class="bg-darkbg text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Navigation Header -->
+    <header class="border-b border-darkborder bg-darkcard/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-violet-500 flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <i data-lucide="layers" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-brand-400">CodeCreatives Client Hunter</span>
+                        <span class="px-2 py-0.5 text-[10px] font-bold bg-brand-500/20 text-brand-300 border border-brand-500/30 rounded-full">US & UK Real Clients</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Custom Web, SaaS & Software Client Acquisition (codecreatives.com)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <a id="btn-view-existing-leads" href="/leads" class="hidden items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-brand-300 border border-slate-700 transition">
+                    <i data-lucide="database" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>Saved Clients</span>
+                </a>
+                <div id="apify-status-pill" class="flex items-center space-x-2 px-3 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400" id="status-dot"></span>
+                    <span id="status-text" class="text-emerald-300 font-semibold">Engine: Ready 🚀</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- Header Hero -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-xs text-brand-300 font-semibold mb-3">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-brand-400"></i>
+                <span>Designed for CodeCreatives (2-Day Client Closing Gameplan)</span>
+            </div>
+            <h1 class="text-3xl font-extrabold text-white tracking-tight sm:text-4xl">
+                Find High-Paying US & UK Clients
+            </h1>
+            <p class="mt-2 text-sm text-slate-400 max-w-xl mx-auto">
+                Directly scrape real <strong>Founders, CEOs & Managing Directors</strong> with identified software pain points and <strong>1-click tailored cold pitches</strong>.
+            </p>
+        </div>
+
+        <!-- 1-CLICK HIGH-CONVERTING PRESETS FOR CODECREATIVES -->
+        <div class="mb-6 bg-slate-900/90 border border-brand-500/30 rounded-2xl p-4 shadow-xl">
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-brand-300 flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-brand-400"></i>
+                    Fast-Track 1-Click Client Presets (Highest Reply Rate)
+                </span>
+                <span class="text-[10px] text-slate-400">Click to auto-fill</span>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" class="preset-btn p-3 rounded-xl bg-slate-800/80 hover:bg-brand-900/40 border border-slate-700 hover:border-brand-500 text-left transition flex items-center justify-between group"
+                        data-niche="Real Estate & Property Management" data-location="London, United Kingdom" data-platform="linkedin">
+                    <div>
+                        <div class="text-xs font-bold text-white group-hover:text-brand-300 flex items-center gap-1.5">
+                            <span>🇬🇧 UK Real Estate & Property Brokers</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Custom listing portals, CRM automation, tenant apps</p>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-brand-400"></i>
+                </button>
+
+                <button type="button" class="preset-btn p-3 rounded-xl bg-slate-800/80 hover:bg-brand-900/40 border border-slate-700 hover:border-brand-500 text-left transition flex items-center justify-between group"
+                        data-niche="Tech Startups & SaaS MVPs" data-location="Austin, TX, United States" data-platform="linkedin">
+                    <div>
+                        <div class="text-xs font-bold text-white group-hover:text-brand-300 flex items-center gap-1.5">
+                            <span>🇺🇸 US SaaS & Tech Startup Founders</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Need agile React/Node/Laravel devs to build & scale MVPs</p>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-brand-400"></i>
+                </button>
+
+                <button type="button" class="preset-btn p-3 rounded-xl bg-slate-800/80 hover:bg-brand-900/40 border border-slate-700 hover:border-brand-500 text-left transition flex items-center justify-between group"
+                        data-niche="E-Commerce & DTC Brands" data-location="Manchester, United Kingdom" data-platform="linkedin">
+                    <div>
+                        <div class="text-xs font-bold text-white group-hover:text-brand-300 flex items-center gap-1.5">
+                            <span>🇬🇧 UK E-Commerce Brand Founders</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Speed optimization, custom Shopify UX, cart checkout fixes</p>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-brand-400"></i>
+                </button>
+
+                <button type="button" class="preset-btn p-3 rounded-xl bg-slate-800/80 hover:bg-brand-900/40 border border-slate-700 hover:border-brand-500 text-left transition flex items-center justify-between group"
+                        data-niche="Logistics & Fleet Operations" data-location="Chicago, IL, United States" data-platform="linkedin">
+                    <div>
+                        <div class="text-xs font-bold text-white group-hover:text-brand-300 flex items-center gap-1.5">
+                            <span>🇺🇸 US Logistics & Transport Services</span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Internal custom dispatch software & automated portals</p>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 group-hover:text-brand-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Setup Form Card -->
+        <div class="bg-darkcard border border-darkborder rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+
+            <!-- SECTION 1: APIFY API TOKEN -->
+            <div class="p-4 rounded-xl bg-slate-900/80 border border-brand-500/40 space-y-2">
+                <div class="flex items-center justify-between">
+                    <label class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-1.5">
+                        <i data-lucide="key" class="w-4 h-4 text-emerald-400"></i>
+                        1. Apify API Token <span id="token-status-pill" class="px-2 py-0.5 rounded text-[10px] font-bold {% if default_token %}bg-emerald-500/20 text-emerald-300 border border-emerald-500/30{% else %}bg-slate-800 text-slate-400 border border-slate-700{% endif %}">{% if default_token %}Connected 🟢{% else %}Optional{% endif %}</span>
+                    </label>
+                    <span id="token-hint-label" class="text-[11px] text-slate-400 font-mono">{% if default_token %}Configured via .env{% else %}apify_api_...{% endif %}</span>
+                </div>
+                <div class="flex gap-2">
+                    <input type="password" id="apify-token" value="{{ default_token }}" placeholder="apify_api_..." 
+                           class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-brand-500">
+                    <button type="button" id="btn-verify-token" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-xl border border-slate-700 flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Verify Token</span>
+                    </button>
+                </div>
+            </div>
+
+            <hr class="border-slate-800">
+
+            <!-- SECTION 2: Lead Source Platform -->
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="globe" class="w-4 h-4 text-brand-400"></i>
+                        2. Select Platform
+                    </label>
+                    <span class="text-[11px] text-brand-400 font-semibold" id="active-platform-badge">LinkedIn Decision Makers (Recommended) 💼</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="platform-grid">
+                    
+                    <!-- 💼 LINKEDIN OPTION (DEFAULT) -->
+                    <button type="button" data-platform="linkedin" class="platform-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center justify-center space-y-1.5 bg-gradient-to-b from-sky-600/30 to-brand-600/20 border-sky-500 text-white shadow-lg shadow-sky-500/20">
+                        <div class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shadow-md">
+                            <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs font-extrabold text-sky-300">LinkedIn Clients</span>
+                        <span class="text-[9px] text-slate-300">CEOs & Founders</span>
+                    </button>
+
+                    <!-- 🗺️ Google Maps Option -->
+                    <button type="button" data-platform="google_maps" class="platform-btn p-3.5 rounded-2xl border border-slate-800 bg-slate-900/80 text-center transition flex flex-col items-center justify-center space-y-1.5 hover:border-slate-700 text-slate-300">
+                        <div class="w-8 h-8 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs font-bold">Google Maps</span>
+                        <span class="text-[9px] text-slate-400">Local B2B Clinics/Shops</span>
+                    </button>
+
+                    <!-- 🟢 Upwork Option -->
+                    <button type="button" data-platform="upwork" class="platform-btn p-3.5 rounded-2xl border border-slate-800 bg-slate-900/80 text-center transition flex flex-col items-center justify-center space-y-1.5 hover:border-slate-700 text-slate-300">
+                        <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                            <i data-lucide="briefcase" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs font-bold">Upwork Jobs</span>
+                        <span class="text-[9px] text-slate-400">Hiring Clients</span>
+                    </button>
+
+                    <!-- ⚡ All Platforms Option -->
+                    <button type="button" data-platform="all" class="platform-btn p-3.5 rounded-2xl border border-slate-800 bg-slate-900/80 text-center transition flex flex-col items-center justify-center space-y-1.5 hover:border-slate-700 text-slate-300">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-500 to-violet-400 text-white flex items-center justify-center">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <span class="text-xs font-bold">All Sources</span>
+                        <span class="text-[9px] text-slate-400">Multi-Channel</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <hr class="border-slate-800">
+
+            <!-- SECTION 3: Search Parameters -->
+            <div class="space-y-4">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                    <i data-lucide="crosshair" class="w-4 h-4 text-brand-400"></i>
+                    3. Target Client Industry & Region
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Niche / Target Industry Input -->
+                    <div>
+                        <label id="label-niche" class="block text-xs font-semibold text-slate-300 mb-1.5">Target Client Industry / Niche <span class="text-rose-400">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                            <input type="text" id="input-niche" value="Real Estate & Property Management" placeholder="e.g. Real Estate, Tech Startups, E-Commerce, Logistics" 
+                                   class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-3 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition">
+                        </div>
+                    </div>
+
+                    <!-- Target Location (US / UK) Input -->
+                    <div>
+                        <label id="label-location" class="block text-xs font-semibold text-slate-300 mb-1.5">Target Location (US or UK Region) <span class="text-rose-400">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5"></i>
+                            <input type="text" id="input-location" value="London, United Kingdom" placeholder="e.g. London UK, New York US, Austin TX, Manchester UK" 
+                                   class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-3 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lead Quantity Slider -->
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-semibold text-slate-300">How many decision makers to extract?</label>
+                        <span id="leads-count-label" class="text-xs font-bold text-brand-400 bg-brand-500/10 px-2.5 py-1 rounded-md border border-brand-500/20">25 Prospects</span>
+                    </div>
+                    <input type="range" id="input-max-leads" min="5" max="50" step="5" value="25"
+                           class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-500">
+                    <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                        <span>10 prospects</span>
+                        <span>25 prospects (Optimal for Day 1 outreach)</span>
+                        <span>50 prospects</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUBMIT BUTTONS (WITH FAILSAFE DIRECT ONCLICK) -->
+            <div class="pt-3 space-y-2">
+                <button type="button" id="btn-generate-leads" onclick="handleGenerateLeadsClick()"
+                        class="w-full py-4 px-6 bg-gradient-to-r from-brand-600 via-indigo-600 to-violet-600 hover:from-brand-500 hover:to-violet-500 text-white font-bold text-base rounded-xl shadow-xl shadow-brand-500/25 transition flex items-center justify-center gap-2 group cursor-pointer active:scale-[0.99]">
+                    <i data-lucide="sparkles" class="w-5 h-5 group-hover:rotate-12 transition"></i>
+                    <span id="btn-generate-text">Find Real Clients & Generate Cold Pitches →</span>
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- LOADING / PROGRESS MODAL OVERLAY -->
+    <div id="progress-modal" class="fixed inset-0 bg-darkbg/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-darkcard border border-brand-500/40 rounded-3xl p-8 max-w-lg w-full shadow-2xl text-center space-y-6 animate-in fade-in zoom-in duration-300">
+            
+            <div class="w-16 h-16 rounded-2xl bg-brand-500/10 border border-brand-500/30 flex items-center justify-center mx-auto text-brand-400">
+                <div class="w-8 h-8 border-3 border-brand-400 border-t-transparent rounded-full animate-spin"></div>
+            </div>
+
+            <div class="space-y-2">
+                <h3 id="modal-title" class="text-xl font-bold text-white">Extracting Verified US/UK Decision Makers...</h3>
+                <p id="modal-subtitle" class="text-xs text-slate-400">Analyzing software pain points & generating CodeCreatives pitches</p>
+                <div id="modal-timer" class="inline-block text-xs font-mono text-brand-300 font-semibold px-3 py-1 bg-brand-500/10 rounded-full border border-brand-500/20">00:00</div>
+            </div>
+
+            <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                <div id="modal-bar-fill" class="bg-gradient-to-r from-brand-500 via-indigo-500 to-violet-400 h-2.5 rounded-full transition-all duration-500 w-1/4 animate-pulse"></div>
+            </div>
+
+            <p class="text-[11px] text-slate-500">Prospects and tailored pitches for CodeCreatives will be displayed on your dashboard.</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl text-xs font-medium text-white flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message">Message</span>
+    </div>
+
+    <!-- Scripts with Cache-Busting -->
+    <script src="/static/setup.js?v=5.1"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

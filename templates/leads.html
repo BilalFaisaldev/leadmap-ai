@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadMap AI - CodeCreatives LinkedIn Client Acquisition</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        },
+                        darkbg: '#0B0F19',
+                        darkcard: '#111827',
+                        darkborder: '#1F2937'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="bg-darkbg text-slate-100 font-['Plus_Jakarta_Sans',sans-serif] min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="border-b border-darkborder bg-darkcard/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <a href="/" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    <span>New Client Search</span>
+                </a>
+                <div class="h-5 w-px bg-slate-800"></div>
+                <div class="flex items-center space-x-2">
+                    <span class="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-brand-400">CodeCreatives Client Hunter</span>
+                    <span class="px-2 py-0.5 text-[10px] font-bold bg-brand-500/20 text-brand-300 border border-brand-500/30 rounded-full">US & UK LinkedIn Leads</span>
+                </div>
+            </div>
+
+            <!-- Header Campaign History Dropdown & Quick Actions -->
+            <div class="flex items-center space-x-3">
+                <div class="relative">
+                    <select id="campaign-history-select" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-xl px-3 py-1.5 pr-8 focus:outline-none focus:border-brand-500 cursor-pointer max-w-[220px] sm:max-w-xs truncate">
+                        <option value="">Loading Campaigns...</option>
+                    </select>
+                </div>
+
+                <button type="button" id="btn-export-excel" class="px-3.5 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 text-xs font-bold rounded-xl border border-emerald-500/30 transition flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Export Excel</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+        <!-- Top Header Banner for CodeCreatives -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-brand-900/30 via-slate-900 to-indigo-950/40 p-5 rounded-2xl border border-brand-500/30">
+            <div>
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-brand-500/20 text-brand-300 border border-brand-500/30">Agency: CodeCreatives</span>
+                    <span class="text-xs text-slate-400 font-mono">codecreatives.com</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight flex items-center gap-2" id="page-heading-container">
+                    <i data-lucide="briefcase" class="w-6 h-6 text-brand-400"></i>
+                    <span id="page-heading">Verified LinkedIn Decision Makers</span>
+                </h1>
+                <p id="page-subtitle" class="text-xs text-slate-400 mt-0.5">Founders, CEOs & Managing Directors in US & UK with detected software pain points</p>
+            </div>
+
+            <div class="flex items-center space-x-2 shrink-0">
+                <button type="button" id="btn-delete-campaign" class="px-3 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-xs font-semibold rounded-xl border border-rose-500/20 transition flex items-center gap-1.5" title="Delete current campaign">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Delete</span>
+                </button>
+
+                <a href="/" class="px-4 py-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-brand-500/20 transition flex items-center gap-1.5">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>New Prospect Search</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- KPI Metrics Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-darkcard border border-darkborder rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs text-slate-400 font-medium">Target Decision Makers</span>
+                    <div class="w-7 h-7 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-400">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <div id="kpi-total-leads" class="text-2xl font-extrabold text-white">0</div>
+                <span class="text-[10px] text-slate-500">Founders & CEOs</span>
+            </div>
+
+            <div class="bg-darkcard border border-darkborder rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs text-slate-400 font-medium">Verified Direct Contacts</span>
+                    <div class="w-7 h-7 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+                        <i data-lucide="mail-check" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <div id="kpi-phones" class="text-2xl font-extrabold text-white">0</div>
+                <span class="text-[10px] text-slate-500">Corporate emails & phones</span>
+            </div>
+
+            <div class="bg-darkcard border border-darkborder rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs text-slate-400 font-medium">US & UK Region</span>
+                    <div class="w-7 h-7 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <div id="kpi-avg-rating" class="text-2xl font-extrabold text-emerald-400">100%</div>
+                <span class="text-[10px] text-slate-500">High-purchasing power</span>
+            </div>
+
+            <div class="bg-darkcard border border-darkborder rounded-2xl p-4 shadow-lg">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs text-slate-400 font-medium">Target Closing Window</span>
+                    <div class="w-7 h-7 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                    </div>
+                </div>
+                <div id="kpi-no-website-pct" class="text-2xl font-extrabold text-amber-400">48 Hours</div>
+                <span class="text-[10px] text-slate-500">Direct outreach cadence</span>
+            </div>
+        </div>
+
+        <!-- Main Leads Table Container -->
+        <div class="bg-darkcard border border-darkborder rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            
+            <!-- Table Header & Action Tools -->
+            <div class="p-4 border-b border-slate-800 space-y-3 bg-slate-900/40">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-3">
+                    <!-- Live Search in Table -->
+                    <div class="relative w-full lg:w-80">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-3"></i>
+                        <input type="text" id="search-filter" placeholder="Search founder, role, company, city..." 
+                               class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
+                    </div>
+
+                    <!-- Platform Filter Tabs -->
+                    <div class="flex items-center flex-wrap gap-1.5 w-full lg:w-auto" id="platform-filter-tabs">
+                        <button type="button" data-filter-platform="all" class="platform-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white border border-brand-500 transition">All Prospects</button>
+                        <button type="button" data-filter-platform="linkedin" class="platform-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition">💼 LinkedIn Only</button>
+                        <button type="button" data-filter-platform="google_maps" class="platform-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition">🗺️ Local Agencies</button>
+                    </div>
+
+                    <!-- Export & Copy Actions -->
+                    <div class="flex items-center space-x-2 w-full lg:w-auto justify-end">
+                        <button type="button" id="btn-copy-phones" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium rounded-xl border border-slate-700 transition flex items-center gap-1.5">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copy Contacts</span>
+                        </button>
+                        
+                        <button type="button" id="btn-export-csv" class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium rounded-xl border border-slate-700 transition flex items-center gap-1.5">
+                            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            <span>CSV</span>
+                        </button>
+
+                        <button type="button" id="btn-export-excel-2" class="px-3 py-2 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 text-xs font-bold rounded-xl border border-emerald-500/30 transition flex items-center gap-1.5">
+                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                            <span>Excel</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leads Table View -->
+            <div class="overflow-x-auto min-h-[420px]">
+                <table class="w-full text-left border-collapse" id="leads-table">
+                    <thead>
+                        <tr class="border-b border-slate-800 bg-slate-900/70 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                            <th class="py-3.5 px-4">#</th>
+                            <th class="py-3.5 px-4">Decision Maker</th>
+                            <th class="py-3.5 px-4">Company & Location</th>
+                            <th class="py-3.5 px-4">Direct Contact</th>
+                            <th class="py-3.5 px-4">Identified Pain Point / Opportunity</th>
+                            <th class="py-3.5 px-4 text-center">AI Pitch</th>
+                            <th class="py-3.5 px-4 text-right">LinkedIn</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-table-body" class="divide-y divide-slate-800/60 text-xs text-slate-300">
+                        <!-- Loaded dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table Footer -->
+            <div class="p-3 border-t border-slate-800 bg-slate-900/40 flex items-center justify-between text-xs text-slate-400">
+                <span id="footer-count">Showing 0 of 0 leads</span>
+                <div class="flex items-center gap-2">
+                    <span class="text-[11px] text-slate-500">🎯 Pitch templates pre-configured for CodeCreatives (codecreatives.com)</span>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- COLD OUTREACH PITCH GENERATOR MODAL -->
+    <div id="pitch-modal" class="fixed inset-0 bg-darkbg/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-darkcard border border-brand-500/40 rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl space-y-5 animate-in fade-in zoom-in duration-200">
+            
+            <div class="flex items-start justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <span id="pitch-modal-name">Prospect Name</span>
+                            <span class="text-xs text-slate-400 font-normal" id="pitch-modal-company">(Company)</span>
+                        </h3>
+                        <p class="text-xs text-brand-400 font-medium" id="pitch-modal-pain">Identified Pain Point</p>
+                    </div>
+                </div>
+                <button type="button" id="btn-close-pitch-modal" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Pitch Format Tabs -->
+            <div class="flex items-center space-x-2 border-b border-slate-800 pb-3" id="pitch-tabs">
+                <button type="button" data-pitch-tab="note" class="pitch-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white border border-brand-500 transition">
+                    1. LinkedIn Connection Note (<300 chars)
+                </button>
+                <button type="button" data-pitch-tab="dm" class="pitch-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+                    2. LinkedIn DM / InMail Pitch
+                </button>
+                <button type="button" data-pitch-tab="email" class="pitch-tab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">
+                    3. Cold Email Template
+                </button>
+            </div>
+
+            <!-- Pitch Content Box -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span id="pitch-content-label">Connection Request Note</span>
+                    <span id="pitch-char-count" class="font-mono text-[11px] text-brand-300">0 / 300 chars</span>
+                </div>
+                <textarea id="pitch-text-content" rows="6" readonly class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3.5 text-xs text-slate-200 font-mono leading-relaxed focus:outline-none focus:border-brand-500 select-all"></textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center justify-between pt-2">
+                <a id="btn-open-linkedin-profile" href="#" target="_blank" class="px-4 py-2.5 bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 text-xs font-bold rounded-xl border border-sky-500/30 transition flex items-center gap-1.5">
+                    <i data-lucide="linkedin" class="w-4 h-4"></i>
+                    <span>Open Profile on LinkedIn ↗</span>
+                </a>
+
+                <button type="button" id="btn-copy-pitch-text" class="px-5 py-2.5 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white text-xs font-extrabold rounded-xl shadow-lg shadow-brand-500/20 transition flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span>Copy Pitch to Clipboard</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl text-xs font-medium text-white flex items-center gap-2 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-message">Message</span>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/static/leads.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
